@@ -1,0 +1,11 @@
+@import "tailwindcss";
+:root{font-family:"DM Sans",system-ui,sans-serif;color:#203731;background:#f4f6f2}
+header{padding:14px 5vw;display:flex;align-items:center;gap:12px;border-bottom:1px solid #d2dad4;background:white}
+.symbol{background:#164939;color:white;padding:3px 10px;font: bold 26px Georgia,serif;border-radius:7px}.symbol span{color:#bed795}
+main{max-width:1500px;margin:auto;padding:30px 4vw}h1{font:clamp(32px,4vw,52px) Georgia,serif;margin-bottom:24px}
+.card{background:#fff;border:1px solid #d6ddd6;border-radius:12px;padding:22px;min-width:0}h2,label{font-weight:650;font-size:18px}h3{font-weight:650;margin:16px 0 6px}
+textarea,input,select{border:1px solid #aab9af;border-radius:6px;padding:8px;background:#fafbf8;color:#203731}textarea{display:block;width:100%;min-height:112px;margin:9px 0 18px}.editor{min-height:300px;font:14px/1.6 monospace}
+button,a{border-radius:6px;background:#e8efe7;color:#20513c;padding:7px 12px;font-weight:600;cursor:pointer}a{margin-left:8px}.primary{background:#18513d;color:white}button:disabled{opacity:.55;cursor:default}
+.score{font-size:28px;color:#18513d}small{font-size:14px}.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span,.badge{border-radius:20px;background:#f4eedf;color:#624c1c;padding:3px 10px;font-size:14px}
+meter{width:100%;display:block;height:20px;accent-color:#2f7856}p,details{margin:10px 0;font-size:14px}summary{cursor:pointer}
+input{min-width:0;width:9rem}table{width:100%;margin-top:16px;text-align:left;font-size:14px}th,td{padding:8px 4px;border-bottom:1px solid #dce2dc}p[role=alert]{color:#8f231b}
