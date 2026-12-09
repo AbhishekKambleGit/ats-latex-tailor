@@ -47,3 +47,29 @@ Get-Command pdflatex
 ## Model and effort notes
 
 Implementation and verification used Codex (GPT-6). The session did not expose a selected reasoning-effort setting. Runtime scoring and tailoring are deterministic Python operations and require no model credentials.
+
+## Stage 5 · Review
+
+Reviewed the six FastAPI routes, request models, Vite proxy, frontend lockfile and Python requirements against the launch commands and README. Confirmed the release started on a clean main at `266172a` and that the remote had no v1.0.0 tag. The private frontend package keeps its existing package version; the release identifier is the repository tag.
+
+## Stage 6 · Document
+
+The root README covers prerequisites, cloning, launching, local URLs, tracker storage, optional PDF tooling, and all six API routes. It links to the contributor guide and this evidence pack.
+
+## Stage 7 · Ship
+
+Run `.\run.ps1` in Windows PowerShell or `./run.sh` on Linux/macOS. Both launchers create or reuse .venv, install backend requirements and locked frontend dependencies, and start both loopback services. The Bash entry point uses LF line endings and executable Git permissions.
+
+Windows PowerShell smoke check: the backend OpenAPI endpoint returned the ATS LaTeX Tailor title, the Vite root returned HTTP 200, and stopping the launched Vite process caused the supervisor to close both ports. Git Bash validated `bash -n run.sh` on Windows. Native Linux and macOS launcher execution was not verified locally.
+
+Release commands: `git push origin main`, `git tag -a v1.0.0 -m "ATS LaTeX Tailor v1.0.0"`, and `git push origin v1.0.0`.
+
+## Stage 8 · Automate
+
+The Backend tests workflow runs on pushes to main and pull requests targeting main. It installs Python 3.12, backend requirements and the LaTeX base distribution on Ubuntu, checks that pdflatex is available, and runs `python -m pytest -q -rs backend/tests`. The job has read-only repository access and a 15-minute timeout.
+
+Local release check using that pytest invocation and portable TinyTeX: **15 passed, zero skipped, one Starlette test-client deprecation warning**. Hosted results are available in [GitHub Actions](https://github.com/abhishek14426/ats-latex-tailor/actions/workflows/ci.yml).
+
+### Model and effort for Stages 5–8
+
+All four stages used Codex (GPT-6). The session exposed neither a more specific model identifier nor a reasoning-effort setting. The exact effort value is unavailable.
