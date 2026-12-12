@@ -5,7 +5,7 @@ import {request} from '../src/api.js';
 test('analysis uses the local API and preserves source text', async t => {
   const payload = {tex:'resume',jd:'role'};
   t.mock.method(globalThis,'fetch', async (url, options) => {
-    assert.equal(url,'/api/analyze');
+    assert.equal(url,'http://127.0.0.1:8000/api/analyze');
     assert.equal(options.method,'POST');
     assert.deepEqual(JSON.parse(options.body),payload);
     return Response.json({score:42});

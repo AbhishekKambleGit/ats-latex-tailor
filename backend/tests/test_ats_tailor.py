@@ -137,3 +137,19 @@ def test_live_engine(client, body, count):
     result = client.post("/api/compile", json={"tex": source}).json()
     assert result["pages"] == count, result["diagnostic"]
     assert result["one_page"] is (count == 1)
+
+
+def test_render_hosts_and_origins(tmp_path, monkeypatch):
+    monkeypatch.setenv("RENDER", "true")
+    monkeypatch.setenv("RENDER_EXTERNAL_HOSTNAME", "example.onrender.com")
+    monkeypatch.setenv("FRONTEND_URL", "https://resume.example.org/")
+    with TestClient(create_app(tmp_path / "test.db"), base_url="https://example.onrender.com") as api:
+        assert api.get("/docs").status_code == 200
+        for origin in ["https://resume.example.org", "https://preview-123.vercel.app"]:
+            response = api.options("/api/analyze", headers={
+                "Origin": origin, "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            })
+            assert response.headers["access-control-allow-origin"] == origin
+        assert "access-control-allow-origin" not in api.get(
+            "/docs", headers={"Origin": "https://evil.vercel.app.example.org"}).headers

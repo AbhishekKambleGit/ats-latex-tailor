@@ -1,5 +1,7 @@
+const apiUrl = (import.meta.env?.VITE_API_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '');
+
 export async function request(path, method = 'GET', body) {
-  const response = await fetch('/api/' + path, {
+  const response = await fetch(apiUrl + '/api/' + path, {
     method, headers: body ? { 'Content-Type': 'application/json' } : {},
     body: body && JSON.stringify(body)
   });

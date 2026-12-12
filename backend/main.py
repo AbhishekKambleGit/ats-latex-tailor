@@ -1,11 +1,12 @@
+import os
 from typing import Literal
 from fastapi import FastAPI, HTTPException, Response
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel, ConfigDict, Field
-from . import tracker
-from .ats_scorer import analyze
-from .latex_compiler import compile_resume
+from backend import tracker
+from backend.ats_scorer import analyze
+from backend.latex_compiler import compile_resume
 
 
 class Resume(BaseModel):
@@ -25,9 +26,20 @@ class Application(BaseModel):
 
 def create_app(db_path=tracker.DEFAULT_DB):
     api = FastAPI(title="ATS LaTeX Tailor")
-    api.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
-    api.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
-                       allow_methods=["GET", "POST", "PUT", "DELETE"], allow_headers=["Content-Type"])
+    hosts = ["localhost", "127.0.0.1", "testserver"]
+    if hostname := os.getenv("RENDER_EXTERNAL_HOSTNAME"):
+        hosts.append(hostname)
+    origins = ["http://localhost:5173", "http://127.0.0.1:5173"]
+    if frontend := os.getenv("FRONTEND_URL"):
+        origins.append(frontend.strip().rstrip("/"))
+    api.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
+    api.add_middleware(
+        CORSMiddleware,
+        allow_origins=origins,
+        allow_origin_regex=r"https://[a-z0-9-]+\.vercel\.app" if os.getenv("RENDER") else None,
+        allow_methods=["GET", "POST", "PUT", "DELETE"],
+        allow_headers=["Content-Type"],
+    )
 
     @api.post("/api/analyze")
     def analyze_resume(body: Analysis):
