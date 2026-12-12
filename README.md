@@ -7,7 +7,7 @@ Compare a master LaTeX resume with a job description, review suggested bullet mo
 1. Install Git, Python 3.12 or newer with venv and pip, and Node.js 22.12 or newer with npm. For PDF compilation, install a LaTeX distribution with `pdflatex` on PATH.
 2. Clone the repository and enter it.
    ```sh
-   git clone https://github.com/abhishek14426/ats-latex-tailor.git
+   git clone https://github.com/AbhishekKambleGit/ats-latex-tailor.git
    cd ats-latex-tailor
    ```
 3. Run `.\run.ps1` in Windows PowerShell or `./run.sh` on Linux/macOS. The launcher prepares the virtual environment, installs dependencies, and starts both services. Open [the resume workspace](http://127.0.0.1:5173). Press Ctrl+C in the launcher terminal to stop.

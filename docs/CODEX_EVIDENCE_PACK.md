@@ -68,8 +68,13 @@ Release commands: `git push origin main`, `git tag -a v1.0.0 -m "ATS LaTeX Tailo
 
 The Backend tests workflow runs on pushes to main and pull requests targeting main. It installs Python 3.12, backend requirements and the LaTeX base distribution on Ubuntu, checks that pdflatex is available, and runs `python -m pytest -q -rs backend/tests`. The job has read-only repository access and a 15-minute timeout.
 
-Local release check using that pytest invocation and portable TinyTeX: **15 passed, zero skipped, one Starlette test-client deprecation warning**. Hosted results are available in [GitHub Actions](https://github.com/abhishek14426/ats-latex-tailor/actions/workflows/ci.yml).
+Local release check using that pytest invocation and portable TinyTeX: **15 passed, zero skipped, one Starlette test-client deprecation warning**. Hosted results are available in [GitHub Actions](https://github.com/AbhishekKambleGit/ats-latex-tailor/actions/workflows/ci.yml).
 
 ### Model and effort for Stages 5–8
 
-All four stages used Codex (GPT-6). The session exposed neither a more specific model identifier nor a reasoning-effort setting. The exact effort value is unavailable.
+| Work | Model | Reasoning effort |
+| --- | --- | --- |
+| Original Stage 5–8 implementation | Codex (GPT-6), exact variant unavailable | Unavailable in the original session |
+| Stage 5–8 release review and publication for AbhishekKambleGit, 12 December 2026 | Codex (`gpt-6.3-astra`) | The session did not expose the effort setting |
+
+The release review checked the two launchers, the executable bit on run.sh, the branch filters and the setup links. The release uses the same application and test sources as commit `4b4f721`. The backend suite passed again with 15 tests, including live PDF compilation, and one Starlette deprecation warning.
