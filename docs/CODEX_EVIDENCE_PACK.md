@@ -102,4 +102,17 @@ $env:PYTHONPATH = (Resolve-Path '..').Path
 
 Commit `6b0c63d` added the free Render Blueprint and Vite API configuration. In the only Render workspace, My Workspace, the Blueprint deployed the API from main. [Live API documentation](https://ats-latex-tailor-api.onrender.com/docs) returned HTTP 200 and the expected app title. POST `/api/analyze` returned HTTP 200 for synthetic experience text and a Python/SQL job description. Python matched, SQL was missing, and the response allowed the supplied Vercel test origin. This check exercised CORS independently of frontend deployment.
 
-Local verification passed 16 backend tests and three client tests. The production Vite build included the supplied test API origin. The deployment session used Codex (`gpt-6.3-astra`), with reasoning effort unavailable. Render MCP and Vercel MCP plugins were installed, but their deployment tools were unavailable in the session. The Render Blueprint was applied through the authenticated dashboard. Vercel's GitHub import requires repository access.
+Local verification passed 16 backend tests and three client tests. The production Vite build included the supplied test API origin. The deployment session used Codex (`gpt-6.3-astra`), with reasoning effort unavailable. Render MCP and Vercel MCP plugins were installed, but their deployment tools were unavailable in the session. The Render Blueprint was applied through the authenticated dashboard. After repository access was granted, the Vercel dashboard imported the existing GitHub repository.
+
+### Stage 7 · Production frontend and end-to-end verification
+
+The Vercel project [ats-latex-tailor](https://ats-latex-tailor.vercel.app/) builds the `frontend/` directory on `main` with the Vite preset. Production and preview builds use `VITE_API_URL=https://ats-latex-tailor-api.onrender.com`. The existing Render CORS rule accepted the production origin without a separate `FRONTEND_URL` override.
+
+| Live check | Observed result |
+| --- | --- |
+| [Vercel workspace](https://ats-latex-tailor.vercel.app/) | HTTP 200. Chrome rendered the resume editor and completed Analyze & Tailor. |
+| [Render documentation](https://ats-latex-tailor-api.onrender.com/docs) | HTTP 200. |
+| POST `/api/analyze` | HTTP 200. The response allowed `https://ats-latex-tailor.vercel.app`. Both the API and browser scored the two-bullet sample 50/100, identified SQL as missing and moved the Python bullet first. |
+| POST `/api/compile` | The service reported missing pdflatex. Hosted PDF generation is unavailable. Local compilation remains available with TeX installed. |
+
+The public tracker uses shared, temporary SQLite storage. Use synthetic data for demonstrations. Deployment and verification used the authenticated provider dashboards, Chrome and PowerShell HTTP requests. The Codex UI showed GPT-6.3 Astra (`gpt-6.3-astra`) with Medium reasoning effort during this deployment.
