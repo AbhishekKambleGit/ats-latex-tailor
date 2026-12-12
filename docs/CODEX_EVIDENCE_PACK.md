@@ -78,3 +78,22 @@ Local release check using that pytest invocation and portable TinyTeX: **15 pass
 | Stage 5–8 release review and publication for AbhishekKambleGit, 12 December 2026 | Codex (`gpt-6.3-astra`) | The session did not expose the effort setting |
 
 The release review checked the two launchers, the executable bit on run.sh, the branch filters and the setup links. The release uses the same application and test sources as commit `4b4f721`. The backend suite passed again with 15 tests, including live PDF compilation, and one Starlette deprecation warning.
+
+## Local integration verification · 12 December 2026
+
+Vite was already running from the original local checkout. FastAPI initially refused connections. Starting Uvicorn in that same checkout with portable TinyTeX on its process PATH restored the API. Both services were left running. The live checkout and release commit `dbb934a` have identical Git trees for backend and frontend.
+
+| Check | Result | Observed evidence |
+| --- | --- | --- |
+| Local services | Pass after API startup | GET http://127.0.0.1:8000/docs returned HTTP 200 with Swagger UI. GET http://127.0.0.1:5173/ returned HTTP 200 with the app title. |
+| POST /api/analyze | Pass | Direct and Vite-proxied requests returned identical HTTP 200 responses. For a Python and SQL job description the score was 50/100, Python matched, SQL was missing, and the existing Python bullet moved first. |
+| POST /api/compile | Pass | Both requests returned HTTP 200. The tailored resume passed the one-page check. An explicit page break produced two pages and failed the one-page check as expected. Reading both decoded PDFs with pypdf confirmed the reported counts. |
+| /api/applications | Pass | GET returned an empty list. POST created a unique draft with HTTP 201. GET confirmed the record. DELETE returned HTTP 204. The final GET matched the original empty list. |
+| Backend pytest | Pass | 15 passed in 3.26 seconds, zero skips or failures. Starlette emitted one deprecation warning about HTTPX in TestClient. |
+
+From `backend/`, with the portable TeX bin directory on the process PATH, the test command was:
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path '..').Path
+..\.venv\Scripts\python.exe -m pytest -q -rs
+```
