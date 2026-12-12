@@ -14,6 +14,12 @@ Compare a master LaTeX resume with a job description, review suggested bullet mo
 
 Paste your own trusted, self-contained LaTeX and the job description, select **Analyze & Tailor**, then **Compile PDF**. Review the page count before downloading. The tracker saves company, role, and status in `data/applications.db`.
 
+## Hosted API
+
+Open the [Render API documentation](https://ats-latex-tailor-api.onrender.com/docs) to try analysis with example text. The demo tracker is shared and uses temporary SQLite storage. Use sample records only. For private tracking and PDF compilation, run the app locally with pdflatex installed.
+
+To connect a hosted Vite build, set `VITE_API_URL` to `https://ats-latex-tailor-api.onrender.com` before building the `frontend/` directory.
+
 ## Local API
 
 The API listens on port 8000. Try requests in the [interactive API docs](http://127.0.0.1:8000/docs).

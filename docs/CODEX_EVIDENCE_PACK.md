@@ -97,3 +97,9 @@ From `backend/`, with the portable TeX bin directory on the process PATH, the te
 $env:PYTHONPATH = (Resolve-Path '..').Path
 ..\.venv\Scripts\python.exe -m pytest -q -rs
 ```
+
+## Stage 7 · Hosted API verification, 12 December 2026
+
+Commit `6b0c63d` added the free Render Blueprint and Vite API configuration. In the only Render workspace, My Workspace, the Blueprint deployed the API from main. [Live API documentation](https://ats-latex-tailor-api.onrender.com/docs) returned HTTP 200 and the expected app title. POST `/api/analyze` returned HTTP 200 for synthetic experience text and a Python/SQL job description. Python matched, SQL was missing, and the response allowed the supplied Vercel test origin. This check exercised CORS independently of frontend deployment.
+
+Local verification passed 16 backend tests and three client tests. The production Vite build included the supplied test API origin. The deployment session used Codex (`gpt-6.3-astra`), with reasoning effort unavailable. Render MCP and Vercel MCP plugins were installed, but their deployment tools were unavailable in the session. The Render Blueprint was applied through the authenticated dashboard. Vercel's GitHub import requires repository access.
