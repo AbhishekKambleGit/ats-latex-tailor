@@ -1,6 +1,24 @@
 {
-  "name": "ats-latex-tailor", "private": true, "version": "0.1.0", "type": "module",
-  "scripts": { "dev": "vite --host 127.0.0.1 --strictPort", "build": "vite build", "test": "node --test" },
-  "dependencies": { "react": "^19.2.0", "react-dom": "^19.2.0" },
-  "devDependencies": { "vite": "^7.2.0", "@tailwindcss/vite": "^4.1.0", "tailwindcss": "^4.1.0" }
+  "name": "ats-latex-tailor",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --strictPort",
+    "build": "node prepare-tex.mjs && vite build",
+    "predev": "node prepare-tex.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "pdf-lib": "1.17.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "texlyre-busytex": "1.4.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "lz4js": "0.2.0",
+    "tailwindcss": "^4.1.0",
+    "vite": "^7.2.0"
+  }
 }

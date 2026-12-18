@@ -5,7 +5,7 @@ import './style.css';
 
 const starter = String.raw`\documentclass{article}
 \begin{document}
-% Paste your own resume here.
+Replace this text with your resume.
 \end{document}`;
 const statuses = ['Draft', 'Applied', 'Interview', 'Offer', 'Closed'];
 
@@ -51,6 +51,7 @@ function App() {
   const [tex,setTex]=useState(starter), [jd,setJd]=useState('');
   const [result,setResult]=useState(null), [pdf,setPdf]=useState(null);
   const [busy,setBusy]=useState(''), [error,setError]=useState('');
+  useEffect(() => () => { if (pdf?.url) URL.revokeObjectURL(pdf.url); }, [pdf]);
   function reset() { setResult(null); setPdf(null); setError(''); }
   async function run(kind) {
     setBusy(kind); setError('');
@@ -58,8 +59,16 @@ function App() {
       if(kind==='analyze') {
         setPdf(null);
         setResult(await request('analyze','POST',{tex,jd}));
-      } else setPdf(await request('compile','POST',{tex:result?.tailored_tex ?? tex}));
-    } catch(e) { setError(e.message); }
+      } else {
+        const source = result?.tailored_tex ?? tex;
+        setPdf({diagnostic: 'Loading LaTeX in your browser. The first download may take a minute…'});
+        const {compile} = await import('./compile.js');
+        setPdf(await compile(source, diagnostic => setPdf({diagnostic})));
+      }
+    } catch(e) {
+      if (kind === 'compile') setPdf({diagnostic: e.message});
+      else setError(e.message);
+    }
     finally { setBusy(''); }
   }
   return <><header><span className="symbol" aria-hidden="true">T<span>/</span></span><b>ATS LaTeX Tailor</b></header>
@@ -82,7 +91,7 @@ function App() {
     </section><section className="card"><div className="flex justify-between items-center"><h2>PDF proof</h2><span className="badge">{pdf?.one_page?'1 page verified':pdf?.pages ? pdf.pages+' pages':'Unverified'}</span></div>
       <p role="status">{pdf?.diagnostic ?? 'Compile the current draft to verify its page count.'}</p>
       <button disabled={!!busy || !tex.trim()} onClick={()=>run('compile')}>{busy==='compile'?'Compiling…':'Compile PDF'}</button>
-      {pdf?.pdf_base64 && <a download="resume.pdf" href={'data:application/pdf;base64,'+pdf.pdf_base64}>Download PDF</a>}
+      {pdf?.url && <a download="resume.pdf" href={pdf.url}>Download PDF</a>}
     </section><Tracker/></div></div></main></>;
 }
 createRoot(document.getElementById('root')).render(<App/>);

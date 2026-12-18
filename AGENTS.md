@@ -26,7 +26,7 @@ Open [the workspace](http://127.0.0.1:5173). Vite forwards API requests to port 
 
 Paste your own master LaTeX and the job description. Analyze & Tailor preserves the master and ranks complete plain-text bullets within the same list. Complex or multiline markup stays in place. Review line moves and copy the tailored source before closing the page. The score measures deterministic keyword overlap and action-verb coverage. Missing terms are prompts for review, never additions to your resume.
 
-Compile only your own trusted, self-contained LaTeX on this loopback service. Install a LaTeX distribution and make `pdflatex` available on PATH for PDF downloads. The badge reports the actual page count. Adjust or shorten the draft yourself if it exceeds one page. Application records persist in the ignored `data/applications.db`; the tracker stores company, role, and status.
+Compile only your own trusted, self-contained LaTeX on this loopback service. The UI downloads pdfTeX on demand and compiles in the browser. Only the local compilation API needs pdflatex on PATH. The badge reports the actual page count. Adjust or shorten the draft yourself if it exceeds one page. Application records persist in the ignored `data/applications.db`; the tracker stores company, role, and status.
 
 ## Layout and tests
 

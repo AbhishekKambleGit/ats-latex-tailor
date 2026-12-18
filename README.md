@@ -4,7 +4,7 @@ Compare a master LaTeX resume with a job description, review suggested bullet mo
 
 ## Set up in three steps
 
-1. Install Git, Python 3.12 or newer with venv and pip, and Node.js 22.12 or newer with npm. For PDF compilation, install a LaTeX distribution with `pdflatex` on PATH.
+1. Install Git, Python 3.12 or newer with venv and pip, and Node.js 22.12 or newer with npm. The frontend build needs curl and tar. It downloads and verifies a pinned TeX Live archive (about 522 MB) on the first build after npm ci.
 2. Clone the repository and enter it.
    ```sh
    git clone https://github.com/AbhishekKambleGit/ats-latex-tailor.git
@@ -16,7 +16,7 @@ Paste your own trusted, self-contained LaTeX and the job description, select **A
 
 ## Live demo and API
 
-Open [ATS LaTeX Tailor](https://ats-latex-tailor.vercel.app/) to analyze a sample resume, or try the [Render API documentation](https://ats-latex-tailor-api.onrender.com/docs). The hosted API reports that `pdflatex` is unavailable. The demo tracker is shared and uses temporary SQLite storage. Use sample records only. For private tracking and PDF compilation, run the app locally with pdflatex installed.
+Open [ATS LaTeX Tailor](https://ats-latex-tailor.vercel.app/) to analyze a sample resume, or try the [Render API documentation](https://ats-latex-tailor-api.onrender.com/docs). Compile PDF uses [TeXlyre BusyTeX](https://github.com/TeXlyre/texlyre-busytex) in a browser worker with shell escape off. The first compilation downloads the engine and basic TeX Live files. Only self-contained templates using the bundled packages are supported. Analyze & Tailor still sends your source and job description to the API. The demo tracker is shared and uses temporary SQLite storage. Use sample records only. For private tracking, run the app locally. The optional local /api/compile endpoint still requires pdflatex on PATH.
 
 To connect a hosted Vite build, set `VITE_API_URL` to `https://ats-latex-tailor-api.onrender.com` before building the `frontend/` directory.
 
